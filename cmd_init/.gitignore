@@ -5,4 +5,6 @@ __cmake*
 
 # Build artifacts
 build/
+release
 @build*
+@release*

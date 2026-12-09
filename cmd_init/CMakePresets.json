@@ -9,35 +9,53 @@
             "binaryDir": "${sourceDir}/build/",
             "installDir": "${sourceDir}/build/install/",
             "cacheVariables": {
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+            }
+        },
+        {
+            "name": "unix-base",
+            "inherits": "base",
+            "description": "Sets clang compiler",
+            "hidden": true,
+            "cacheVariables": {
                 "CMAKE_C_COMPILER": "clang",
                 "CMAKE_CXX_COMPILER": "clang++"
             }
         },
         {
-            "name": "Windows-debug",
-            "displayName": "Windows Debug",
-            "description": "Sets debug build type, x64 arch, and cl compiler",
+            "name": "windows-base",
             "inherits": "base",
-            "architecture": {
-                "value": "x64",
-                "strategy": "external"
-            },
+            "description": "Sets x64 architecture, and cl compiler",
+            "hidden": true,
             "cacheVariables": {
-                "CMAKE_C_COMPILER": "cl",
-                "CMAKE_CXX_COMPILER": "cl",
-                "CMAKE_BUILD_TYPE": "Debug"
+                "CMAKE_C_COMPILER": "cl.exe",
+                "CMAKE_CXX_COMPILER": "cl.exe"
             },
             "condition": {
                 "type": "equals",
                 "lhs": "${hostSystemName}",
                 "rhs": "Windows"
+            },
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            }
+        },
+        {
+            "name": "Windows-debug",
+            "inherits": "windows-base",
+            "displayName": "Windows Debug",
+            "description": "Sets debug build type",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
             }
         },
         {
             "name": "Windows-release",
+            "inherits": "windows-base",
             "displayName": "Windows Release",
             "description": "Sets release build type",
-            "inherits": "Windows-debug",
+            "binaryDir": "${sourceDir}/release/",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Release"
             }
@@ -46,7 +64,7 @@
             "name": "Linux-debug",
             "displayName": "Linux Debug",
             "description": "Sets debug build type",
-            "inherits": "base",
+            "inherits": "unix-base",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Debug"
             },
@@ -61,6 +79,7 @@
             "displayName": "Linux Release",
             "description": "Sets release build type",
             "inherits": "Linux-debug",
+            "binaryDir": "${sourceDir}/release/",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Release"
             }
@@ -69,7 +88,7 @@
             "name": "Darwin-debug",
             "displayName": "MacOS Debug",
             "description": "Sets debug build type",
-            "inherits": "base",
+            "inherits": "unix-base",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Debug"
             },
@@ -84,29 +103,10 @@
             "displayName": "MacOS Release",
             "description": "Sets release build type",
             "inherits": "Darwin-debug",
+            "binaryDir": "${sourceDir}/release/",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Release"
             }
-        }
-    ],
-    "buildPresets": [
-        {
-            "name": "default-build-Linux",
-            "displayName": "Linux-default",
-            "configurePreset": "Linux-debug",
-            "description": "Vanilla build"
-        },
-        {
-            "name": "default-build-Windows",
-            "displayName": "Windows-default",
-            "configurePreset": "Windows-debug",
-            "description": "Vanilla build"
-        },
-        {
-            "name": "default-build-Darwin",
-            "displayName": "Darwin-default",
-            "configurePreset": "Darwin-debug",
-            "description": "Vanilla build"
         }
     ]
 }
